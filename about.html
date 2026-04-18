@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>About – Week 6 Exercise 2</title>
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@700;800&family=Inter:wght@300;400;500&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    body { font-family: 'Inter', sans-serif; background: #fff; color: #1c1c1c; }
+
+    nav { display: flex; justify-content: space-between; align-items: center; padding: 20px 48px; border-bottom: 1px solid #eee; }
+    .nav-brand { font-family: 'Syne', sans-serif; font-size: 22px; font-weight: 800; }
+    .nav-links { display: flex; gap: 32px; }
+    .nav-links a { text-decoration: none; color: #555; font-size: 14px; }
+    .nav-links a:hover { color: #1c1c1c; }
+
+    /* Top anchor */
+    .page-top { display: block; }
+
+    .about-hero {
+      background: #1c1c1c;
+      color: #fff;
+      padding: 100px 48px 80px;
+    }
+    .about-hero .label { font-size: 11px; letter-spacing: 4px; text-transform: uppercase; color: #888; margin-bottom: 20px; }
+    .about-hero h1 { font-family: 'Syne', sans-serif; font-size: clamp(36px, 6vw, 68px); font-weight: 800; line-height: 1.05; }
+    .about-hero p { max-width: 600px; margin-top: 24px; font-size: 16px; color: #aaa; line-height: 1.8; }
+
+    .content-section { max-width: 820px; margin: 0 auto; padding: 80px 32px; }
+
+    .section-block { margin-bottom: 64px; }
+    .section-block h2 { font-family: 'Syne', sans-serif; font-size: 28px; font-weight: 700; margin-bottom: 20px; padding-bottom: 16px; border-bottom: 1px solid #eee; }
+    .section-block p { font-size: 16px; color: #555; line-height: 1.85; margin-bottom: 16px; }
+    .section-block ul { list-style: none; margin-top: 8px; }
+    .section-block ul li { padding: 10px 0; border-bottom: 1px solid #f5f5f5; font-size: 15px; color: #555; display: flex; align-items: center; gap: 12px; }
+    .section-block ul li::before { content: ''; width: 6px; height: 6px; border-radius: 50%; background: #1c1c1c; flex-shrink: 0; }
+
+    /* Contact section anchor */
+    .contact-section {
+      background: #f7f6f3;
+      border-top: 3px solid #1c1c1c;
+      padding: 80px 48px;
+    }
+    .contact-section .label { font-size: 11px; letter-spacing: 4px; text-transform: uppercase; color: #888; margin-bottom: 16px; }
+    .contact-section h2 { font-family: 'Syne', sans-serif; font-size: 36px; font-weight: 800; margin-bottom: 40px; }
+
+    .contact-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 24px; max-width: 820px; }
+    .contact-card { background: #fff; border: 1px solid #e8e4dc; border-radius: 12px; padding: 24px 28px; }
+    .contact-card .ctype { font-size: 11px; letter-spacing: 3px; text-transform: uppercase; color: #aaa; margin-bottom: 8px; }
+    .contact-card .cval { font-size: 16px; font-weight: 500; color: #1c1c1c; }
+
+    .back-btn {
+      display: inline-block;
+      margin: 40px 48px 48px;
+      padding: 14px 28px;
+      border: 1px solid #1c1c1c;
+      border-radius: 6px;
+      text-decoration: none;
+      color: #1c1c1c;
+      font-size: 13px;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+    }
+    .back-btn:hover { background: #1c1c1c; color: #fff; }
+
+    footer { text-align: center; padding: 32px; font-size: 12px; color: #aaa; letter-spacing: 2px; text-transform: uppercase; background: #f7f6f3; border-top: 1px solid #eee; }
+  </style>
+</head>
+<body>
+
+  <!-- Named anchor for page top -->
+  <a name="top" class="page-top"></a>
+
+  <nav>
+    <span class="nav-brand">MyWebsite</span>
+    <div class="nav-links">
+      <a href="home.html">Home</a>
+      <a href="about.html">About</a>
+      <a href="#contact">Contact</a>
+    </div>
+  </nav>
+
+  <div class="about-hero">
+    <div class="label">About Us</div>
+    <h1>We Build the Web</h1>
+    <p>A passionate team of web developers and designers dedicated to crafting beautiful, functional websites that make the internet a better place.</p>
+  </div>
+
+  <div class="content-section">
+    <div class="section-block">
+      <h2>Our Story</h2>
+      <p>Founded in 2020, our team started as a small group of enthusiastic students learning HTML, CSS, and JavaScript. Over time, we grew our skills and expanded into full-stack web development.</p>
+      <p>Today, we work on projects ranging from simple static websites to complex web applications serving thousands of users.</p>
+    </div>
+
+    <div class="section-block">
+      <h2>Our Services</h2>
+      <ul>
+        <li>Web Design and Development</li>
+        <li>Responsive Mobile Design</li>
+        <li>UI / UX Consulting</li>
+        <li>SEO Optimization</li>
+        <li>E-Commerce Solutions</li>
+      </ul>
+    </div>
+
+    <div class="section-block">
+      <h2>Our Team</h2>
+      <p>Our team consists of skilled professionals with expertise in HTML, CSS, JavaScript, and various modern web frameworks. We believe in clean code, creativity, and continuous learning.</p>
+    </div>
+  </div>
+
+  <!-- Named anchor for Contact Information -->
+  <a name="contact" id="contact"></a>
+  <div class="contact-section">
+    <div class="label">Get in Touch</div>
+    <h2>Contact Information</h2>
+    <div class="contact-grid">
+      <div class="contact-card">
+        <div class="ctype">Address</div>
+        <div class="cval">Kathmandu, Nepal</div>
+      </div>
+      <div class="contact-card">
+        <div class="ctype">Phone</div>
+        <div class="cval">+977-01-4567890</div>
+      </div>
+      <div class="contact-card">
+        <div class="ctype">Email</div>
+        <div class="cval">info@mywebsite.com</div>
+      </div>
+      <div class="contact-card">
+        <div class="ctype">Website</div>
+        <div class="cval">www.mywebsite.com</div>
+      </div>
+    </div>
+  </div>
+
+  <a class="back-btn" href="home.html">&larr; Back to Home</a>
+
+  <footer>Week 6 &mdash; Exercise 2 &mdash; Hyperlinks &amp; Named Anchors</footer>
+</body>
+</html>

@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Week 9 – Task 1: CSS Positioning Layout</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: 'Inter', Verdana, sans-serif;
+      background: #f5f5f5;
+      padding: 60px 40px;
+    }
+
+    .page-label {
+      font-size: 11px;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      color: #999;
+      margin-bottom: 32px;
+    }
+
+    /* === CSS Positioning Layout (no <table>) === */
+    .layout-container {
+      position: relative;
+      width: 560px;
+      height: 320px;
+      border: 2px solid #888844;
+    }
+
+    /* Header row - Column 1, 2, 3 titles */
+    .col1-header {
+      width: 200px;
+      height: 50px;
+      background-color: #f0f0f0;
+      border: 1px solid #888844;
+      position: relative;
+      left: 0;
+      top: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 700;
+      font-size: 14px;
+    }
+
+    .col2-header {
+      width: 200px;
+      height: 50px;
+      background-color: #f0f0f0;
+      border: 1px solid #888844;
+      position: relative;
+      left: 200px;
+      top: -50px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 700;
+      font-size: 14px;
+    }
+
+    .col3-header {
+      width: 160px;
+      height: 50px;
+      background-color: #f0f0f0;
+      border: 1px solid #888844;
+      position: relative;
+      left: 400px;
+      top: -100px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 700;
+      font-size: 14px;
+    }
+
+    /* Row 2 - Blue (col1 content) */
+    .cell-blue {
+      width: 200px;
+      height: 220px;
+      background-color: #add8e6;
+      border: 1px solid #888844;
+      position: relative;
+      left: 0;
+      top: -100px;
+      padding: 16px;
+      font-size: 13px;
+      color: #333;
+    }
+
+    .cell-blue .list-title { font-weight: 600; margin-bottom: 10px; color: #1a1a1a; }
+    .cell-blue ol { padding-left: 20px; line-height: 2; }
+
+    /* Row 2 Col2 - Yellow cell (B) */
+    .cell-yellow {
+      width: 200px;
+      height: 50px;
+      background-color: #ffff00;
+      border: 1px solid #888844;
+      position: relative;
+      left: 200px;
+      top: -320px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 700;
+      font-size: 20px;
+      color: #333;
+    }
+
+    /* Row 2 Col3 - Red cell (C) */
+    .cell-red {
+      width: 160px;
+      height: 50px;
+      background-color: #ff0000;
+      border: 1px solid #888844;
+      position: relative;
+      left: 400px;
+      top: -370px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 700;
+      font-size: 20px;
+      color: #fff;
+    }
+
+    /* Green cell spanning col2 + col3 bottom */
+    .cell-green {
+      width: 360px;
+      height: 170px;
+      background-color: #006400;
+      border: 1px solid #888844;
+      position: relative;
+      left: 200px;
+      top: -370px;
+      padding: 16px;
+      font-size: 13px;
+      color: #fff;
+    }
+
+    .cell-green .list-title { font-weight: 600; margin-bottom: 10px; }
+    .cell-green ul { padding-left: 20px; line-height: 2; }
+  </style>
+</head>
+<body>
+
+  <div class="page-label">Week 9 &mdash; Task 1 &mdash; CSS Positioning (no &lt;table&gt;)</div>
+
+  <div class="layout-container">
+
+    <!-- Header row -->
+    <div class="col1-header">Column 1</div>
+    <div class="col2-header">Column 2</div>
+    <div class="col3-header">Column 3</div>
+
+    <!-- Col1 content: A numbered list -->
+    <div class="cell-blue">
+      <div class="list-title">A numbered list:</div>
+      <ol>
+        <li>Able</li>
+        <li>Baker</li>
+        <li>Charlie</li>
+        <li>Delta</li>
+        <li>Echo</li>
+      </ol>
+    </div>
+
+    <!-- Col2 row2: Yellow B -->
+    <div class="cell-yellow">B</div>
+
+    <!-- Col3 row2: Red C -->
+    <div class="cell-red">C</div>
+
+    <!-- Green spanning Col2+Col3 bottom -->
+    <div class="cell-green">
+      <div class="list-title">An unnumbered list:</div>
+      <ul>
+        <li>Pounds</li>
+        <li>Dollars</li>
+        <li>Euro</li>
+        <li>Yen</li>
+        <li>Roubles</li>
+      </ul>
+    </div>
+
+  </div>
+
+</body>
+</html>

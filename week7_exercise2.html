@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Week 7 – Exercise 2: HTML Form Test</title>
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@700;800&family=Inter:wght@300;400;500&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      background: #f0fdf4;
+      font-family: 'Inter', sans-serif;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 40px 20px;
+    }
+
+    .badge {
+      display: inline-block;
+      background: #dcfce7;
+      color: #15803d;
+      font-size: 11px;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      padding: 5px 14px;
+      border-radius: 20px;
+      margin-bottom: 24px;
+      font-weight: 500;
+    }
+
+    .card {
+      background: #fff;
+      border-radius: 20px;
+      box-shadow: 0 8px 40px rgba(21,128,61,0.10);
+      padding: 0;
+      width: 100%;
+      max-width: 680px;
+      border: 1px solid #bbf7d0;
+      overflow: hidden;
+    }
+
+    .card-header {
+      background: #166534;
+      padding: 24px 36px;
+    }
+
+    .card-header h1 {
+      font-family: 'Syne', sans-serif;
+      font-size: 22px;
+      font-weight: 800;
+      color: #fff;
+      letter-spacing: -0.5px;
+    }
+
+    .form-body { padding: 36px; }
+
+    table { width: 100%; border-collapse: collapse; }
+
+    td { padding: 10px 8px; vertical-align: middle; }
+
+    td:first-child {
+      width: 140px;
+      font-size: 14px;
+      font-weight: 500;
+      color: #374151;
+    }
+
+    .field-input {
+      width: 100%;
+      padding: 10px 14px;
+      border: 1.5px solid #d1fae5;
+      border-radius: 8px;
+      font-size: 14px;
+      font-family: 'Inter', sans-serif;
+      color: #1c1c1c;
+      outline: none;
+      transition: border-color 0.2s;
+    }
+
+    .field-input:focus { border-color: #16a34a; box-shadow: 0 0 0 3px rgba(22,163,74,0.1); }
+
+    .radio-label, .checkbox-label {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      font-size: 14px;
+      color: #374151;
+      margin-right: 16px;
+      cursor: pointer;
+      padding: 8px 14px;
+      border-radius: 8px;
+      border: 1.5px solid #e5e7eb;
+      transition: border-color 0.2s, background 0.2s;
+    }
+
+    .radio-label:hover, .checkbox-label:hover {
+      border-color: #16a34a;
+      background: #f0fdf4;
+    }
+
+    input[type="radio"], input[type="checkbox"] { accent-color: #16a34a; width: 15px; height: 15px; }
+
+    .field-select {
+      padding: 10px 14px;
+      border: 1.5px solid #d1fae5;
+      border-radius: 8px;
+      font-size: 14px;
+      font-family: 'Inter', sans-serif;
+      color: #374151;
+      outline: none;
+      min-width: 200px;
+      background: #fff;
+    }
+
+    .field-select:focus { border-color: #16a34a; }
+
+    .field-textarea {
+      width: 100%;
+      padding: 12px 14px;
+      border: 1.5px solid #d1fae5;
+      border-radius: 8px;
+      font-size: 14px;
+      font-family: 'Inter', sans-serif;
+      color: #1c1c1c;
+      resize: vertical;
+      min-height: 140px;
+      outline: none;
+      transition: border-color 0.2s;
+    }
+
+    .field-textarea:focus { border-color: #16a34a; box-shadow: 0 0 0 3px rgba(22,163,74,0.1); }
+
+    .divider { height: 1px; background: #f0fdf4; margin: 8px 0; }
+
+    .btn-row td { padding-top: 20px; }
+
+    .btn {
+      padding: 11px 28px;
+      border-radius: 8px;
+      font-size: 14px;
+      font-weight: 500;
+      cursor: pointer;
+      border: none;
+      font-family: 'Inter', sans-serif;
+      margin-right: 10px;
+      transition: opacity 0.2s;
+    }
+
+    .btn-primary { background: #16a34a; color: #fff; }
+    .btn-primary:hover { background: #15803d; }
+    .btn-secondary { background: #f3f4f6; color: #374151; border: 1.5px solid #e5e7eb; }
+    .btn-secondary:hover { background: #e5e7eb; }
+  </style>
+</head>
+<body>
+
+  <div class="badge">Week 7 &mdash; Exercise 2</div>
+
+  <div class="card">
+    <div class="card-header">
+      <h1>HTML Form Test</h1>
+    </div>
+
+    <div class="form-body">
+      <form action="#" method="post">
+        <table>
+          <tr>
+            <td>Name</td>
+            <td><input class="field-input" type="text" name="name" placeholder="Enter your name"></td>
+          </tr>
+          <tr><td colspan="2"><div class="divider"></div></td></tr>
+          <tr>
+            <td>Address</td>
+            <td><input class="field-input" type="text" name="address" placeholder="Enter your address"></td>
+          </tr>
+          <tr><td colspan="2"><div class="divider"></div></td></tr>
+          <tr>
+            <td>Email</td>
+            <td><input class="field-input" type="email" name="email" placeholder="Enter your email"></td>
+          </tr>
+          <tr><td colspan="2"><div class="divider"></div></td></tr>
+          <tr>
+            <td>Gender</td>
+            <td>
+              <label class="radio-label">
+                <input type="radio" name="gender" value="male"> Male
+              </label>
+              <label class="radio-label">
+                <input type="radio" name="gender" value="female"> Female
+              </label>
+            </td>
+          </tr>
+          <tr><td colspan="2"><div class="divider"></div></td></tr>
+          <tr>
+            <td>Hobbies</td>
+            <td>
+              <label class="checkbox-label">
+                <input type="checkbox" name="hobby" value="sports"> Sports
+              </label>
+              <label class="checkbox-label">
+                <input type="checkbox" name="hobby" value="movies"> Movies
+              </label>
+              <label class="checkbox-label">
+                <input type="checkbox" name="hobby" value="travelling"> Travelling
+              </label>
+            </td>
+          </tr>
+          <tr><td colspan="2"><div class="divider"></div></td></tr>
+          <tr>
+            <td>Country</td>
+            <td>
+              <select class="field-select" name="country">
+                <option value="nepal" selected>Nepal</option>
+                <option value="india">India</option>
+                <option value="usa">USA</option>
+                <option value="uk">UK</option>
+                <option value="australia">Australia</option>
+                <option value="other">Other</option>
+              </select>
+            </td>
+          </tr>
+          <tr><td colspan="2"><div class="divider"></div></td></tr>
+          <tr>
+            <td style="vertical-align:top; padding-top:14px;">Message</td>
+            <td><textarea class="field-textarea" name="message" placeholder="Write your message here..."></textarea></td>
+          </tr>
+          <tr class="btn-row">
+            <td></td>
+            <td>
+              <input class="btn btn-primary" type="submit" value="Submit">
+              <input class="btn btn-secondary" type="reset" value="Reset">
+            </td>
+          </tr>
+        </table>
+      </form>
+    </div>
+  </div>
+
+</body>
+</html>

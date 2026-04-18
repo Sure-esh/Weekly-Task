@@ -1,0 +1,531 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Week 10 – JavaScript Exercises</title>
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@700;800&family=Inter:wght@300;400;500&family=Fira+Code:wght@400;500&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      background: #0f0f1a;
+      color: #e2e8f0;
+      font-family: 'Inter', sans-serif;
+      padding-bottom: 80px;
+    }
+
+    header {
+      background: linear-gradient(135deg, #1a1a2e 0%, #16213e 100%);
+      border-bottom: 1px solid #2d2d4e;
+      padding: 32px 48px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    header h1 {
+      font-family: 'Syne', sans-serif;
+      font-size: 28px;
+      font-weight: 800;
+      color: #a78bfa;
+    }
+
+    header .sub { font-size: 13px; color: #6b7280; letter-spacing: 2px; text-transform: uppercase; }
+
+    .exercises-grid {
+      max-width: 1200px;
+      margin: 48px auto;
+      padding: 0 32px;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(340px, 1fr));
+      gap: 24px;
+    }
+
+    .ex-card {
+      background: #1a1a2e;
+      border: 1px solid #2d2d4e;
+      border-radius: 16px;
+      overflow: hidden;
+      transition: border-color 0.2s;
+    }
+
+    .ex-card:hover { border-color: #a78bfa; }
+
+    .ex-header {
+      padding: 20px 24px 16px;
+      border-bottom: 1px solid #2d2d4e;
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .ex-num {
+      width: 36px;
+      height: 36px;
+      background: #a78bfa;
+      border-radius: 8px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: 'Syne', sans-serif;
+      font-size: 14px;
+      font-weight: 800;
+      color: #0f0f1a;
+      flex-shrink: 0;
+    }
+
+    .ex-title {
+      font-size: 14px;
+      font-weight: 500;
+      color: #c4b5fd;
+      line-height: 1.4;
+    }
+
+    .ex-body { padding: 20px 24px; }
+
+    .output-box {
+      background: #0d0d1a;
+      border: 1px solid #2d2d4e;
+      border-radius: 8px;
+      padding: 14px 16px;
+      font-family: 'Fira Code', monospace;
+      font-size: 13px;
+      color: #86efac;
+      min-height: 44px;
+      margin-bottom: 14px;
+      line-height: 1.7;
+      white-space: pre-wrap;
+      word-break: break-all;
+    }
+
+    .btn-run {
+      background: #a78bfa;
+      color: #0f0f1a;
+      border: none;
+      border-radius: 8px;
+      padding: 10px 20px;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      font-family: 'Inter', sans-serif;
+      transition: background 0.2s, transform 0.1s;
+    }
+
+    .btn-run:hover { background: #8b5cf6; }
+    .btn-run:active { transform: scale(0.97); }
+
+    .input-row {
+      display: flex;
+      gap: 10px;
+      margin-bottom: 12px;
+      flex-wrap: wrap;
+    }
+
+    .inp {
+      background: #0d0d1a;
+      border: 1px solid #2d2d4e;
+      border-radius: 8px;
+      padding: 9px 14px;
+      font-size: 13px;
+      color: #e2e8f0;
+      font-family: 'Inter', sans-serif;
+      outline: none;
+      flex: 1;
+      min-width: 100px;
+    }
+
+    .inp:focus { border-color: #a78bfa; }
+
+    .inp-label {
+      font-size: 12px;
+      color: #6b7280;
+      margin-bottom: 6px;
+      letter-spacing: 0.5px;
+    }
+
+    /* Table for exercise 7 */
+    .js-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 13px;
+    }
+
+    .js-table th {
+      background: #2e86ab;
+      color: #fff;
+      padding: 10px 14px;
+      text-align: center;
+      font-weight: 600;
+    }
+
+    .js-table td {
+      padding: 10px 14px;
+      text-align: center;
+      border-bottom: 1px solid #2d2d4e;
+    }
+
+    .js-table tr.even td { background: #1a1a2e; }
+    .js-table tr.odd td { background: #22223a; }
+
+    /* Add item area for ex 11 */
+    .add-row { display: flex; gap: 10px; margin-bottom: 12px; }
+    .add-row .inp { max-width: 180px; }
+    .btn-sm {
+      background: #374151;
+      color: #e2e8f0;
+      border: 1px solid #4b5563;
+      border-radius: 8px;
+      padding: 9px 16px;
+      font-size: 13px;
+      cursor: pointer;
+      font-family: 'Inter', sans-serif;
+    }
+    .btn-sm:hover { background: #4b5563; }
+
+    .result-area {
+      background: #0d0d1a;
+      border: 1px solid #2d2d4e;
+      border-radius: 8px;
+      padding: 14px 16px;
+      font-family: 'Fira Code', monospace;
+      font-size: 13px;
+      color: #86efac;
+      min-height: 44px;
+      line-height: 1.8;
+    }
+
+    .tag-green { color: #86efac; }
+    .tag-yellow { color: #fbbf24; }
+  </style>
+</head>
+<body>
+
+<header>
+  <div>
+    <h1>JavaScript Exercises</h1>
+    <div class="sub">Week 10 &mdash; 11 Programs</div>
+  </div>
+</header>
+
+<div class="exercises-grid">
+
+  <!-- Ex 1: Variables -->
+  <div class="ex-card">
+    <div class="ex-header">
+      <div class="ex-num">1</div>
+      <div class="ex-title">Variables: Numeric, Float, String &amp; Boolean</div>
+    </div>
+    <div class="ex-body">
+      <div class="output-box" id="out1">Click Run to see output...</div>
+      <button class="btn-run" onclick="runEx1()">&#9654; Run</button>
+    </div>
+  </div>
+
+  <!-- Ex 2: Prompt & Alert -->
+  <div class="ex-card">
+    <div class="ex-header">
+      <div class="ex-num">2</div>
+      <div class="ex-title">Prompt for Name &amp; Student ID → Alert</div>
+    </div>
+    <div class="ex-body">
+      <div class="inp-label">Your Name</div>
+      <div class="input-row">
+        <input class="inp" type="text" id="ex2name" placeholder="Enter your name">
+      </div>
+      <div class="inp-label">Student ID</div>
+      <div class="input-row">
+        <input class="inp" type="text" id="ex2id" placeholder="Enter student ID">
+      </div>
+      <div class="output-box" id="out2">Fill fields and click Show...</div>
+      <button class="btn-run" onclick="runEx2()">&#9654; Show Alert</button>
+    </div>
+  </div>
+
+  <!-- Ex 3: Grade Check -->
+  <div class="ex-card">
+    <div class="ex-header">
+      <div class="ex-num">3</div>
+      <div class="ex-title">if…else if…else – Grade from Marks</div>
+    </div>
+    <div class="ex-body">
+      <div class="inp-label">Enter Marks (0–100)</div>
+      <div class="input-row">
+        <input class="inp" type="number" id="ex3marks" placeholder="e.g. 75" min="0" max="100">
+      </div>
+      <div class="output-box" id="out3">Result appears here...</div>
+      <button class="btn-run" onclick="runEx3()">&#9654; Check Grade</button>
+    </div>
+  </div>
+
+  <!-- Ex 4: Switch Day -->
+  <div class="ex-card">
+    <div class="ex-header">
+      <div class="ex-num">4</div>
+      <div class="ex-title">switch – Day Name from Number (1–7)</div>
+    </div>
+    <div class="ex-body">
+      <div class="inp-label">Enter Day Number (1–7)</div>
+      <div class="input-row">
+        <input class="inp" type="number" id="ex4day" placeholder="e.g. 3" min="1" max="7">
+      </div>
+      <div class="output-box" id="out4">Day name appears here...</div>
+      <button class="btn-run" onclick="runEx4()">&#9654; Get Day</button>
+    </div>
+  </div>
+
+  <!-- Ex 5: Images with for loop -->
+  <div class="ex-card">
+    <div class="ex-header">
+      <div class="ex-num">5</div>
+      <div class="ex-title">for loop – Display 4 Images (1.jpg – 4.jpg)</div>
+    </div>
+    <div class="ex-body">
+      <div class="output-box" id="out5">Click Run to see image tags...</div>
+      <button class="btn-run" onclick="runEx5()">&#9654; Run Loop</button>
+    </div>
+  </div>
+
+  <!-- Ex 6: Multiplication table of 5 -->
+  <div class="ex-card">
+    <div class="ex-header">
+      <div class="ex-num">6</div>
+      <div class="ex-title">for loop – Multiplication Table of 5</div>
+    </div>
+    <div class="ex-body">
+      <div class="output-box" id="out6">Click Run to display table...</div>
+      <button class="btn-run" onclick="runEx6()">&#9654; Run</button>
+    </div>
+  </div>
+
+  <!-- Ex 7: Table with alternating rows -->
+  <div class="ex-card">
+    <div class="ex-header">
+      <div class="ex-num">7</div>
+      <div class="ex-title">Loop – Table with Alternate Row Colors</div>
+    </div>
+    <div class="ex-body">
+      <div id="out7" style="margin-bottom:14px;"></div>
+      <button class="btn-run" onclick="runEx7()">&#9654; Generate Table</button>
+    </div>
+  </div>
+
+  <!-- Ex 8: Array join -->
+  <div class="ex-card">
+    <div class="ex-header">
+      <div class="ex-num">8</div>
+      <div class="ex-title">Array join() – Colors Array to String</div>
+    </div>
+    <div class="ex-body">
+      <div class="output-box" id="out8">Click Run...</div>
+      <button class="btn-run" onclick="runEx8()">&#9654; Run</button>
+    </div>
+  </div>
+
+  <!-- Ex 9: Sum & Product -->
+  <div class="ex-card">
+    <div class="ex-header">
+      <div class="ex-num">9</div>
+      <div class="ex-title">Array – Sum &amp; Product of Integers</div>
+    </div>
+    <div class="ex-body">
+      <div class="inp-label">Enter numbers (comma separated)</div>
+      <div class="input-row">
+        <input class="inp" type="text" id="ex9arr" placeholder="e.g. 1,2,3,4,5,6" value="1,2,3,4,5,6">
+      </div>
+      <div class="output-box" id="out9">Result appears here...</div>
+      <button class="btn-run" onclick="runEx9()">&#9654; Calculate</button>
+    </div>
+  </div>
+
+  <!-- Ex 10: Rectangle area function -->
+  <div class="ex-card">
+    <div class="ex-header">
+      <div class="ex-num">10</div>
+      <div class="ex-title">Function – Area of Rectangle</div>
+    </div>
+    <div class="ex-body">
+      <div class="inp-label">Length &amp; Breadth</div>
+      <div class="input-row">
+        <input class="inp" type="number" id="ex10len" placeholder="Length" min="0">
+        <input class="inp" type="number" id="ex10bre" placeholder="Breadth" min="0">
+      </div>
+      <div class="output-box" id="out10">Area appears here...</div>
+      <button class="btn-run" onclick="runEx10()">&#9654; Calculate Area</button>
+    </div>
+  </div>
+
+  <!-- Ex 11: Add to array -->
+  <div class="ex-card">
+    <div class="ex-header">
+      <div class="ex-num">11</div>
+      <div class="ex-title">Array – Add Items &amp; Display</div>
+    </div>
+    <div class="ex-body">
+      <div class="add-row">
+        <input class="inp" type="text" id="text1" placeholder="Enter a value...">
+        <button class="btn-sm" onclick="add_element_to_array()">Add</button>
+        <button class="btn-sm" onclick="display_array()">Display</button>
+      </div>
+      <div class="result-area" id="Result">Items will show here...</div>
+    </div>
+  </div>
+
+</div>
+
+<script>
+  // ── Exercise 1 ──────────────────────────────────────────────
+  function runEx1() {
+    var num = 42;
+    var flt = 3.14;
+    var str = "Hello, World!";
+    var boo = true;
+    var out = document.getElementById('out1');
+    out.innerHTML =
+      '<span class="tag-yellow">Numeric:</span>  ' + num + '\n' +
+      '<span class="tag-yellow">Float:</span>    ' + flt + '\n' +
+      '<span class="tag-yellow">String:</span>   ' + str + '\n' +
+      '<span class="tag-yellow">Boolean:</span>  ' + boo;
+  }
+
+  // ── Exercise 2 ──────────────────────────────────────────────
+  function runEx2() {
+    var name = document.getElementById('ex2name').value || prompt("Enter Your Name:");
+    var sid  = document.getElementById('ex2id').value  || prompt("Enter Student ID:");
+    document.getElementById('out2').innerHTML =
+      '<span class="tag-yellow">Name:</span>       ' + name + '\n' +
+      '<span class="tag-yellow">Student ID:</span> ' + sid;
+    alert("Name: " + name + "\nStudent ID: " + sid);
+  }
+
+  // ── Exercise 3 ──────────────────────────────────────────────
+  function runEx3() {
+    var marks = parseInt(document.getElementById('ex3marks').value);
+    var result = '';
+    if (isNaN(marks)) { result = 'Please enter valid marks'; }
+    else if (marks >= 80 && marks <= 100) { result = 'Distinction'; }
+    else if (marks >= 60 && marks <  80)  { result = 'First Division'; }
+    else if (marks >= 50 && marks <  60)  { result = 'Second Division'; }
+    else if (marks >= 40 && marks <  50)  { result = 'Third Division'; }
+    else if (marks < 40)                  { result = 'Fail'; }
+    else                                  { result = 'Invalid marks'; }
+    document.getElementById('out3').innerHTML =
+      '<span class="tag-yellow">Marks:</span> ' + marks + '\n' +
+      '<span class="tag-green">Result: </span>' + result;
+  }
+
+  // ── Exercise 4 ──────────────────────────────────────────────
+  function runEx4() {
+    var day = parseInt(document.getElementById('ex4day').value);
+    var name = '';
+    switch(day) {
+      case 1: name = 'Sunday';    break;
+      case 2: name = 'Monday';    break;
+      case 3: name = 'Tuesday';   break;
+      case 4: name = 'Wednesday'; break;
+      case 5: name = 'Thursday';  break;
+      case 6: name = 'Friday';    break;
+      case 7: name = 'Saturday';  break;
+      default: name = 'Invalid';
+    }
+    document.getElementById('out4').innerHTML =
+      '<span class="tag-yellow">Day Number:</span> ' + day + '\n' +
+      '<span class="tag-green">Day Name:   </span>' + name;
+  }
+
+  // ── Exercise 5 ──────────────────────────────────────────────
+  function runEx5() {
+    var html = '';
+    for (var i = 1; i <= 4; i++) {
+      html += '&lt;img src="' + i + '.jpg" alt="Image ' + i + '"&gt;\n';
+    }
+    document.getElementById('out5').innerHTML = '<span class="tag-yellow">Generated img tags:</span>\n' + html;
+  }
+
+  // ── Exercise 6 ──────────────────────────────────────────────
+  function runEx6() {
+    var out = '<span class="tag-yellow">5x Table:</span>\n';
+    for (var i = 1; i <= 10; i++) {
+      out += '5 × ' + i + ' = ' + (5 * i) + '\n';
+    }
+    document.getElementById('out6').innerHTML = out;
+  }
+
+  // ── Exercise 7 ──────────────────────────────────────────────
+  function runEx7() {
+    var names = ['Name 1','Name 2','Name 3','Name 4'];
+    var images = ['1.jpg','2.jpg','3.jpg','4.jpg'];
+    var html = '<table class="js-table"><thead><tr><th>S.N.</th><th>Name</th><th>Image</th></tr></thead><tbody>';
+    for (var i = 0; i < 4; i++) {
+      var cls = (i % 2 === 0) ? 'even' : 'odd';
+      html += '<tr class="' + cls + '"><td>' + (i+1) + '</td><td>' + names[i] + '</td><td>' + images[i] + '</td></tr>';
+    }
+    html += '</tbody></table>';
+    document.getElementById('out7').innerHTML = html;
+  }
+
+  // ── Exercise 8 ──────────────────────────────────────────────
+  function runEx8() {
+    var myColor = ["Red", "Green", "White", "Black"];
+    document.getElementById('out8').innerHTML =
+      '<span class="tag-yellow">toString():</span>  ' + myColor.toString() + '\n' +
+      '<span class="tag-yellow">join():</span>      ' + myColor.join() + '\n' +
+      '<span class="tag-yellow">join("+"):</span>   ' + myColor.join('+');
+  }
+
+  // ── Exercise 9 ──────────────────────────────────────────────
+  function runEx9() {
+    var raw = document.getElementById('ex9arr').value;
+    var array = raw.split(',').map(function(x){ return parseInt(x.trim()); }).filter(function(x){ return !isNaN(x); });
+    var s = 0, p = 1;
+    for (var i = 0; i < array.length; i++) { s += array[i]; p *= array[i]; }
+    document.getElementById('out9').innerHTML =
+      '<span class="tag-yellow">Array:</span>   [' + array.join(', ') + ']\n' +
+      '<span class="tag-green">Sum:     </span>' + s + '\n' +
+      '<span class="tag-green">Product: </span>' + p;
+  }
+
+  // ── Exercise 10 ──────────────────────────────────────────────
+  function calculateArea(length, breadth) {
+    return length * breadth;
+  }
+
+  function runEx10() {
+    var l = parseFloat(document.getElementById('ex10len').value);
+    var b = parseFloat(document.getElementById('ex10bre').value);
+    if (isNaN(l) || isNaN(b)) {
+      document.getElementById('out10').textContent = 'Please enter both Length and Breadth.';
+      return;
+    }
+    var area = calculateArea(l, b);
+    document.getElementById('out10').innerHTML =
+      '<span class="tag-yellow">Length:</span>   ' + l + '\n' +
+      '<span class="tag-yellow">Breadth:</span>  ' + b + '\n' +
+      '<span class="tag-green">Area:     </span>' + area;
+  }
+
+  // ── Exercise 11 ──────────────────────────────────────────────
+  var x = 0;
+  var array = [];
+
+  function add_element_to_array() {
+    var val = document.getElementById('text1').value;
+    if (!val) { alert('Please enter a value first.'); return; }
+    array[x] = val;
+    alert("Element: " + array[x] + " Added at index " + x);
+    x++;
+    document.getElementById('text1').value = '';
+  }
+
+  function display_array() {
+    if (array.length === 0) { document.getElementById('Result').textContent = 'No items added yet.'; return; }
+    var e = '';
+    for (var y = 0; y < array.length; y++) {
+      e += 'Element ' + y + ' = ' + array[y] + '\n';
+    }
+    document.getElementById('Result').textContent = e;
+  }
+</script>
+
+</body>
+</html>
+s

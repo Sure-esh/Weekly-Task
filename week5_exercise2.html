@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Week 5 – Exercise 2: HTML Lists</title>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=DM+Sans:wght@400;500&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    body { background: #f5f0e8; font-family: 'DM Sans', sans-serif; min-height: 100vh; padding: 0 0 80px; }
+
+    .top-bar { background: #1c1c1c; color: #fff; text-align: center; padding: 12px; font-size: 12px; letter-spacing: 4px; text-transform: uppercase; }
+
+    .page-title { text-align: center; padding: 60px 20px 40px; }
+    .page-title h1 { font-family: 'DM Serif Display', serif; font-size: clamp(32px, 5vw, 56px); color: #1c1c1c; }
+    .page-title p { color: #888; font-size: 14px; letter-spacing: 2px; text-transform: uppercase; margin-top: 10px; }
+
+    .cards-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 28px; max-width: 960px; margin: 0 auto; padding: 0 28px; }
+
+    .card { background: #fff; border-radius: 12px; overflow: hidden; box-shadow: 0 2px 12px rgba(0,0,0,0.08); }
+    .card-header { padding: 28px 28px 20px; border-bottom: 1px solid #f0ece4; }
+    .card-header .badge { display: inline-block; font-size: 10px; font-weight: 500; letter-spacing: 3px; text-transform: uppercase; padding: 4px 12px; border-radius: 20px; margin-bottom: 14px; }
+    .card-header h2 { font-family: 'DM Serif Display', serif; font-size: 22px; color: #1c1c1c; line-height: 1.3; }
+    .card-header h3 { font-family: 'DM Serif Display', serif; font-size: 22px; color: #1c1c1c; }
+
+    .badge-blue { background: #e8f0fe; color: #1a56db; }
+    .badge-amber { background: #fef3c7; color: #92400e; }
+    .badge-rose { background: #ffe4e6; color: #9f1239; }
+
+    .card-body { padding: 20px 28px 28px; }
+
+    ul.styled { list-style: none; }
+    ul.styled li { padding: 10px 0; border-bottom: 1px solid #f0ece4; font-size: 15px; color: #444; display: flex; align-items: center; gap: 12px; }
+    ul.styled li:last-child { border-bottom: none; }
+    ul.styled li::before { content: ''; width: 8px; height: 8px; border-radius: 50%; background: #1a56db; flex-shrink: 0; }
+
+    ol.styled { list-style: none; counter-reset: roman; }
+    ol.styled li { padding: 10px 0; border-bottom: 1px solid #f0ece4; font-size: 15px; color: #444; display: flex; align-items: center; gap: 12px; counter-increment: roman; }
+    ol.styled li:last-child { border-bottom: none; }
+    ol.styled li::before { content: counter(roman, lower-roman) '.'; font-weight: 500; color: #92400e; min-width: 28px; font-size: 14px; }
+
+    .def-list dt { font-weight: 500; font-size: 13px; letter-spacing: 1px; text-transform: uppercase; color: #9f1239; padding-top: 14px; }
+    .def-list dt:first-child { padding-top: 0; }
+    .def-list dd { font-size: 15px; color: #444; padding: 6px 0 10px 16px; border-left: 2px solid #ffe4e6; margin-left: 4px; border-bottom: 1px solid #f0ece4; }
+    .def-list dd:last-child { border-bottom: none; }
+
+    .footer { text-align: center; margin-top: 56px; font-size: 12px; color: #aaa; letter-spacing: 2px; text-transform: uppercase; }
+  </style>
+</head>
+<body>
+  <div class="top-bar">Week 5 &nbsp;&mdash;&nbsp; Exercise 2 &nbsp;&mdash;&nbsp; HTML Lists Demo</div>
+
+  <div class="page-title">
+    <h1>Magazine Directory</h1>
+    <p>Unordered &bull; Ordered &bull; Definition Lists</p>
+  </div>
+
+  <div class="cards-grid">
+
+    <!-- Unordered List -->
+    <div class="card">
+      <div class="card-header">
+        <div class="badge badge-blue">H1 &mdash; Unordered List</div>
+        <h2>Example on Unordered List</h2>
+      </div>
+      <div class="card-body">
+        <ul class="styled">
+          <li>Sportstar</li>
+          <li>Business Week</li>
+          <li>Time</li>
+        </ul>
+      </div>
+    </div>
+
+    <!-- Ordered List -->
+    <div class="card">
+      <div class="card-header">
+        <div class="badge badge-amber">H2 &mdash; Ordered List</div>
+        <h2>Example on Ordered List</h2>
+      </div>
+      <div class="card-body">
+        <!-- ol with type=i start=4 for iv, v, vi -->
+        <ol class="styled" type="i" start="4">
+          <li>Sportstar</li>
+          <li>Business Week</li>
+          <li>Time</li>
+        </ol>
+      </div>
+    </div>
+
+    <!-- Definition List -->
+    <div class="card">
+      <div class="card-header">
+        <div class="badge badge-rose">H3 &mdash; Definition List</div>
+        <h2>Example on Definition List</h2>
+      </div>
+      <div class="card-body">
+        <dl class="def-list">
+          <dt>Sports Magazine</dt>
+          <dd>Sportstar</dd>
+          <dt>Business Magazine</dt>
+          <dd>Business Week</dd>
+        </dl>
+      </div>
+    </div>
+
+  </div>
+
+  <p class="footer">HTML Lists &mdash; Unordered, Ordered &amp; Definition</p>
+</body>
+</html>

@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Week 5 – Exercise 3: Page 2 – Dark Theme</title>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;1,400&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      background-color: #000000;
+      color: #ffffff;
+      font-family: 'Jost', sans-serif;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 60px 20px;
+    }
+
+    .content-wrap {
+      max-width: 720px;
+      width: 100%;
+    }
+
+    .label {
+      font-size: 11px;
+      letter-spacing: 4px;
+      text-transform: uppercase;
+      color: #888;
+      font-weight: 400;
+      margin-bottom: 20px;
+    }
+
+    h1 {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(36px, 5vw, 58px);
+      color: #ffffff;
+      font-weight: 600;
+      line-height: 1.1;
+      margin-bottom: 36px;
+    }
+
+    .divider {
+      width: 48px;
+      height: 1px;
+      background: #ffffff;
+      margin-bottom: 36px;
+      opacity: 0.3;
+    }
+
+    p {
+      font-size: 17px;
+      line-height: 1.9;
+      color: #cccccc;
+      margin-bottom: 24px;
+      font-weight: 300;
+    }
+
+    .highlight { color: #ffffff; font-weight: 400; }
+
+    .nav-btn {
+      display: inline-block;
+      margin-top: 20px;
+      border: 1px solid rgba(255,255,255,0.4);
+      color: #fff;
+      text-decoration: none;
+      padding: 14px 32px;
+      border-radius: 6px;
+      font-size: 12px;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      transition: background 0.2s;
+    }
+
+    .nav-btn:hover { background: rgba(255,255,255,0.1); }
+
+    .page-badge {
+      position: fixed;
+      top: 24px;
+      right: 24px;
+      border: 1px solid rgba(255,255,255,0.2);
+      color: #aaa;
+      padding: 8px 16px;
+      border-radius: 20px;
+      font-size: 11px;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+    }
+
+    .corner-deco {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      width: 200px;
+      height: 200px;
+      border-top: 1px solid rgba(255,255,255,0.05);
+      border-right: 1px solid rgba(255,255,255,0.05);
+      border-radius: 0 200px 0 0;
+    }
+  </style>
+</head>
+<body>
+  <span class="page-badge">Page 2 of 2</span>
+  <div class="corner-deco"></div>
+
+  <div class="content-wrap">
+    <div class="label">Web Design &mdash; Page 2</div>
+    <h1>What is<br>Web Design?</h1>
+    <div class="divider"></div>
+    <p>
+      Web design refers to the design of websites that are displayed on the internet.
+      It usually refers to the <span class="highlight">user experience aspects</span> of
+      website development rather than software development.
+    </p>
+    <p>
+      Web design used to be focused on designing websites for <span class="highlight">desktop browsers</span>;
+      however, since the mid-2010s, design for <span class="highlight">mobile and tablet browsers</span> has
+      become ever-increasingly important.
+    </p>
+    <a class="nav-btn" href="week5_exercise3_page1.html">&larr; Back to Page 1</a>
+  </div>
+</body>
+</html>

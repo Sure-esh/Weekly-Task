@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Week 5 – Exercise 1</title>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700&family=Source+Serif+4:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    body { background: #0d0d0d; color: #e8e2d9; font-family: 'Source Serif 4', Georgia, serif; min-height: 100vh; padding-bottom: 80px; }
+    header { background: #111; border-bottom: 3px solid #c0392b; padding: 16px 0; text-align: center; letter-spacing: 6px; font-size: 11px; color: #888; text-transform: uppercase; }
+    .hero { background: #c0392b; padding: 60px 20px 50px; text-align: center; }
+    .hero .tag { display: inline-block; background: rgba(255,255,255,0.15); border: 1px solid rgba(255,255,255,0.3); color: #fff; font-size: 11px; letter-spacing: 3px; text-transform: uppercase; padding: 6px 16px; border-radius: 2px; margin-bottom: 24px; }
+    .hero h1 { font-family: 'Playfair Display', serif; font-size: clamp(28px,5vw,52px); color: #fff; line-height: 1.2; }
+    .article-wrap { max-width: 760px; margin: 0 auto; padding: 0 24px; }
+    .article-body { background: #1a1a1a; border: 1px solid #2a2a2a; border-radius: 4px; padding: 48px 52px; margin-top: 48px; }
+    .lead { font-size: 19px; line-height: 1.75; color: #ccc8c0; margin-bottom: 32px; border-left: 3px solid #c0392b; padding-left: 20px; }
+    p { font-size: 16px; line-height: 1.85; color: #b0aaa0; margin-bottom: 24px; }
+    .pullquote { text-align: center; padding: 32px 0; border-top: 1px solid #2e2e2e; border-bottom: 1px solid #2e2e2e; margin: 36px 0; }
+    .pullquote em { font-family: 'Playfair Display', serif; font-size: 26px; color: #e8e2d9; font-style: italic; }
+    .formula-box { background: #111; border: 1px solid #2e2e2e; border-left: 4px solid #c0392b; border-radius: 3px; padding: 24px 28px; margin: 28px 0; }
+    .formula-box .label { font-size: 11px; letter-spacing: 3px; text-transform: uppercase; color: #c0392b; margin-bottom: 12px; }
+    .formula-box .formula { font-family: 'Courier New', monospace; font-size: 18px; color: #e8e2d9; line-height: 2.2; }
+    .stat-bar { background: #111; border: 1px solid #2e2e2e; border-radius: 4px; padding: 24px 28px; margin: 28px 0; display: flex; flex-wrap: wrap; gap: 20px; }
+    .stat-item { flex: 1; min-width: 80px; text-align: center; }
+    .stat-item .num { font-family: 'Playfair Display', serif; font-size: 30px; color: #c0392b; }
+    .stat-item .desc { font-size: 11px; color: #666; text-transform: uppercase; letter-spacing: 2px; margin-top: 4px; }
+    .footer-note { text-align: center; font-size: 12px; color: #444; margin-top: 40px; letter-spacing: 2px; text-transform: uppercase; }
+  </style>
+</head>
+<body>
+  <header>CyberSecurity Today &nbsp;|&nbsp; Digital Threats &nbsp;|&nbsp; Online Safety</header>
+  <div class="hero">
+    <div class="tag">Security Alert</div>
+    <h1>Beware of Password<br>Hackers &amp; Crackers!</h1>
+  </div>
+  <div class="article-wrap">
+    <div class="article-body">
+      <p class="lead">The threat of hackers and crackers is for real, and is alike for everything for everyone.</p>
+      <p>If the security breach at the Babha Atomic Research Center last year by the hacker group <strong>milworm</strong> didn't convince you of their capabilities, then consider this: James Davis aka <em>jdavis_a</em>, a resident of <u>www.geocities.com/SiliconValley/Bit/2483</u> homestead community on the Internet, might just be reading your e-mail in your mailbox right now, or using your account for some benign Internet surfing, or exchanging it with someone else on the Net for more such accounts!</p>
+      <div class="pullquote"><em>Surprised? Or scared?</em></div>
+      <div class="formula-box">
+        <div class="label">Formula</div>
+        <div class="formula">
+          (a &minus; b)<sup>2</sup> = a<sup>2</sup> &minus; 2ab + b<sup>2</sup><br>
+          C<sub>6</sub>H<sub>12</sub>O<sub>6</sub> + 6O<sub>2</sub>
+        </div>
+      </div>
+      <p>Whatever it is, <em>jdevis_4</em> claims in his home page <strong>Free VSNL passwords</strong> that he has got exactly <strong>108 working passwords</strong> (and growing daily):</p>
+      <div class="stat-bar">
+        <div class="stat-item"><div class="num">36</div><div class="desc">Satyam</div></div>
+        <div class="stat-item"><div class="num">31</div><div class="desc">MNTL</div></div>
+        <div class="stat-item"><div class="num">11</div><div class="desc">WimiNet</div></div>
+        <div class="stat-item"><div class="num">23</div><div class="desc">Online</div></div>
+        <div class="stat-item"><div class="num">108</div><div class="desc">Total</div></div>
+      </div>
+    </div>
+    <p class="footer-note">Week 5 &mdash; Exercise 1 &mdash; HTML Formatting Tags</p>
+  </div>
+</body>
+</html>

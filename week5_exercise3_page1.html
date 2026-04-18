@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Week 5 – Exercise 3: Page 1 – Background Image</title>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;1,400&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      min-height: 100vh;
+      background-image: url('landscape.jpg');
+      background-size: cover;
+      background-position: center;
+      background-attachment: fixed;
+      font-family: 'Jost', sans-serif;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 40px 20px;
+    }
+
+    /* Fallback gradient when landscape.jpg not found */
+    body::before {
+      content: '';
+      position: fixed;
+      inset: 0;
+      background: linear-gradient(135deg, #1a3a2a 0%, #2d5a3d 40%, #1a4a5a 100%);
+      z-index: -1;
+    }
+
+    .glass-card {
+      background: rgba(255, 255, 255, 0.88);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border: 1px solid rgba(255, 255, 255, 0.6);
+      border-radius: 16px;
+      max-width: 720px;
+      width: 100%;
+      padding: 56px 60px;
+      box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+    }
+
+    .label {
+      font-size: 11px;
+      letter-spacing: 4px;
+      text-transform: uppercase;
+      color: #2d7a4f;
+      font-weight: 500;
+      margin-bottom: 16px;
+    }
+
+    h1 {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 44px;
+      color: #1c1c1c;
+      font-weight: 600;
+      line-height: 1.15;
+      margin-bottom: 28px;
+    }
+
+    .divider {
+      width: 48px;
+      height: 3px;
+      background: #2d7a4f;
+      border-radius: 2px;
+      margin-bottom: 28px;
+    }
+
+    p {
+      font-size: 16px;
+      line-height: 1.9;
+      color: #3a3a3a;
+      margin-bottom: 20px;
+    }
+
+    .nav-btn {
+      display: inline-block;
+      margin-top: 16px;
+      background: #2d7a4f;
+      color: #fff;
+      text-decoration: none;
+      padding: 14px 32px;
+      border-radius: 6px;
+      font-size: 13px;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      font-weight: 500;
+      transition: background 0.2s;
+    }
+
+    .nav-btn:hover { background: #1a5a38; }
+
+    .page-badge {
+      position: fixed;
+      top: 24px;
+      right: 24px;
+      background: rgba(0,0,0,0.5);
+      color: #fff;
+      padding: 8px 16px;
+      border-radius: 20px;
+      font-size: 12px;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+    }
+  </style>
+</head>
+<body>
+  <span class="page-badge">Page 1 of 2</span>
+
+  <div class="glass-card">
+    <div class="label">Web Design &mdash; Page 1</div>
+    <h1>What is Web Design?</h1>
+    <div class="divider"></div>
+    <p>
+      Web design refers to the design of websites that are displayed on the internet.
+      It usually refers to the user experience aspects of website development rather than
+      software development.
+    </p>
+    <p>
+      Web design used to be focused on designing websites for desktop browsers; however,
+      since the mid-2010s, design for mobile and tablet browsers has become
+      ever-increasingly important.
+    </p>
+    <a class="nav-btn" href="week5_exercise3_page2.html">View Page 2 &rarr;</a>
+  </div>
+</body>
+</html>

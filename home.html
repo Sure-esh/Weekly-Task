@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Home – Week 6 Exercise 2</title>
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@700;800&family=Inter:wght@300;400;500&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    body { font-family: 'Inter', sans-serif; background: #fff; color: #1c1c1c; }
+
+    nav {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 20px 48px;
+      border-bottom: 1px solid #eee;
+    }
+    .nav-brand { font-family: 'Syne', sans-serif; font-size: 22px; font-weight: 800; }
+    .nav-links { display: flex; gap: 32px; }
+    .nav-links a { text-decoration: none; color: #555; font-size: 14px; transition: color 0.2s; }
+    .nav-links a:hover { color: #1c1c1c; }
+
+    .hero {
+      text-align: center;
+      padding: 100px 20px 80px;
+      background: #f7f6f3;
+    }
+    .hero-label { font-size: 11px; letter-spacing: 4px; text-transform: uppercase; color: #888; margin-bottom: 20px; }
+    .hero h1 { font-family: 'Syne', sans-serif; font-size: clamp(36px, 6vw, 72px); font-weight: 800; color: #1c1c1c; line-height: 1.05; }
+    .hero p { max-width: 540px; margin: 24px auto 0; font-size: 16px; color: #666; line-height: 1.75; }
+
+    .logo-section {
+      text-align: center;
+      padding: 64px 20px;
+      border-bottom: 1px solid #f0ece4;
+    }
+    .logo-section .label { font-size: 12px; letter-spacing: 3px; text-transform: uppercase; color: #aaa; margin-bottom: 24px; }
+    .logo-section a img {
+      width: 400px;
+      height: 100px;
+      object-fit: contain;
+      border: 1px solid #eee;
+      border-radius: 8px;
+      padding: 16px;
+      display: inline-block;
+    }
+
+    .links-section {
+      max-width: 720px;
+      margin: 0 auto;
+      padding: 64px 32px 80px;
+    }
+    .links-section h2 { font-family: 'Syne', sans-serif; font-size: 28px; font-weight: 700; margin-bottom: 36px; }
+
+    .link-card {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 24px 28px;
+      border: 1px solid #e8e4dc;
+      border-radius: 12px;
+      margin-bottom: 16px;
+      text-decoration: none;
+      color: #1c1c1c;
+      transition: background 0.2s, border-color 0.2s;
+    }
+    .link-card:hover { background: #f7f6f3; border-color: #ccc; }
+    .link-card .lc-left .num { font-size: 11px; letter-spacing: 3px; text-transform: uppercase; color: #aaa; margin-bottom: 6px; }
+    .link-card .lc-left .title { font-size: 17px; font-weight: 500; }
+    .link-card .lc-left .desc { font-size: 13px; color: #888; margin-top: 4px; }
+    .link-card .arrow { font-size: 22px; color: #ccc; }
+
+    footer { text-align: center; padding: 32px; font-size: 12px; color: #aaa; letter-spacing: 2px; text-transform: uppercase; background: #f7f6f3; border-top: 1px solid #eee; }
+  </style>
+</head>
+<body>
+
+  <nav>
+    <span class="nav-brand">MyWebsite</span>
+    <div class="nav-links">
+      <a href="home.html">Home</a>
+      <a href="about.html">About</a>
+      <a href="about.html#contact">Contact</a>
+    </div>
+  </nav>
+
+  <div class="hero">
+    <div class="hero-label">Week 6 &mdash; Exercise 2</div>
+    <h1>Welcome to<br>My Website</h1>
+    <p>A demonstration of HTML hyperlinks, anchor tags, image links, and inter-page navigation.</p>
+  </div>
+
+  <!-- Google logo: 400x100, links to google.com -->
+  <div class="logo-section">
+    <div class="label">Click the logo to visit Google</div>
+    <a href="https://www.google.com" target="_blank">
+      <img src="https://www.google.com/images/branding/googlelogo/2x/googlelogo_color_272x92dp.png"
+           width="400" height="100" alt="Google Logo">
+    </a>
+  </div>
+
+  <!-- Two links to about.html -->
+  <div class="links-section">
+    <h2>Navigate to About Page</h2>
+
+    <!-- Link 1: Top of about.html -->
+    <a class="link-card" href="about.html">
+      <div class="lc-left">
+        <div class="num">Link 01</div>
+        <div class="title">About Page &mdash; Top</div>
+        <div class="desc">Opens the beginning of about.html</div>
+      </div>
+      <span class="arrow">&#8594;</span>
+    </a>
+
+    <!-- Link 2: Contact section anchor in about.html -->
+    <a class="link-card" href="about.html#contact">
+      <div class="lc-left">
+        <div class="num">Link 02</div>
+        <div class="title">Contact Information Section</div>
+        <div class="desc">Jumps directly to the #contact anchor in about.html</div>
+      </div>
+      <span class="arrow">&#8594;</span>
+    </a>
+  </div>
+
+  <footer>Week 6 &mdash; Exercise 2 &mdash; Hyperlinks &amp; Anchors</footer>
+</body>
+</html>
